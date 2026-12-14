@@ -6,6 +6,14 @@ Choose **Done** to enter an assignment or explicitly select **No homework assign
 
 These instructions cover a new installation. Back up existing databases before applying migrations.
 
+## License and course credits
+
+The tracker’s original code and documentation are available under the [MIT License](LICENSE). Third-party libraries and fonts retain their own licenses.
+
+[Germantoon](https://www.youtube.com/@learngermanonlinegermantoo3754) created the A1.1 and A1.2 courses. The tracker stores video IDs, lesson titles and playlist order to organize study sessions. It streams lessons through YouTube’s embedded player. This repository contains no video files.
+
+The MIT License grants no rights to Germantoon’s videos, branding or other third-party course material, including any protected content in the lesson listings. Follow [YouTube’s Terms of Service](https://www.youtube.com/static?template=terms) when embedding videos.
+
 ## Local preview
 
 Use Node 24. If this checkout has no `wrangler.jsonc`, copy `wrangler.example.jsonc` to that name first. Keep the installation's actual routes, database binding and secrets local.
