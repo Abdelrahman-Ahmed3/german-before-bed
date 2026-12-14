@@ -8,11 +8,13 @@ These instructions cover a new installation. Back up existing databases before a
 
 ## License and course credits
 
-The tracker’s original code and documentation are available under the [MIT License](LICENSE). Third-party libraries and fonts retain their own licenses.
+Copyright © 2026 Abdelrahman Ahmed. The tracker’s original code and documentation are licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Third-party libraries and fonts retain their own licenses.
+
+If you run a modified version as a web service, prominently offer everyone who interacts with it online free access to the corresponding source code for the version they use. See section 13 of the license.
 
 [Germantoon](https://www.youtube.com/@learngermanonlinegermantoo3754) created the A1.1 and A1.2 courses. The tracker stores video IDs, lesson titles and playlist order to organize study sessions. It streams lessons through YouTube’s embedded player. This repository contains no video files.
 
-The MIT License grants no rights to Germantoon’s videos, branding or other third-party course material, including any protected content in the lesson listings. Follow [YouTube’s Terms of Service](https://www.youtube.com/static?template=terms) when embedding videos.
+The tracker’s license grants no rights to Germantoon’s videos, branding or other third-party course material, including any protected content in the lesson listings. Follow [YouTube’s Terms of Service](https://www.youtube.com/static?template=terms) when embedding videos.
 
 ## Local preview
 
