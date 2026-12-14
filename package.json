@@ -1,0 +1,26 @@
+{
+  "name": "german-learning-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev --ip 127.0.0.1 --var LOCAL_PREVIEW:1",
+    "build": "vite build",
+    "test:browser": "npm run build && node scripts/check-lessons.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json && tsc -p tsconfig.sw.json",
+    "test": "node --experimental-strip-types --test \"test/*.test.ts\"",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/noto-sans-arabic": "^5.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "playwright-core": "^1",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8",
+    "wrangler": "^4.166.0"
+  }
+}

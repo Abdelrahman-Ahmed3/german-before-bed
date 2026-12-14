@@ -1,0 +1,104 @@
+.player { display: block; width: 100%; aspect-ratio: 16/9; min-height: 200px; border: 0; background: var(--ink); }
+
+/* Leave room for the lesson controls on shorter laptop displays. */
+@media (min-width: 801px) {
+  #app:has(.lesson-card) {
+    --page-width: clamp(60rem, calc((100svh - 16.75rem) * 16 / 9 + 4rem), 74rem);
+  }
+  .page:has(.lesson-card) { padding-top: 1rem; }
+  .page:has(.lesson-card) .preview { margin: 0 0 .45rem; }
+  .page:has(.lesson-card) .date-line { margin-bottom: .65rem; }
+  .lesson-top { padding-block: .75rem; }
+  .lesson-foot { padding-top: .7rem; }
+  .page:has(.lesson-card) .study-grid { grid-template-columns: minmax(0, 1fr); }
+  .lesson-card + .study-side { grid-area: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 88rem), (min-width: 78rem) and (max-height: 800px) {
+  #app:has(.lesson-card) {
+    --page-width: clamp(76rem, calc((100svh - 16.75rem) * 16 / 9 + 20rem), 90rem);
+    --gutter: 1.5rem;
+  }
+  .page:has(.lesson-card) .study-grid { grid-template-columns: minmax(0, 1fr) 15.75rem; gap: 1.25rem; }
+  .lesson-card + .study-side { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); }
+}
+
+.guide {
+  overscroll-behavior: contain;
+  width: min(31rem, 94vw);
+  padding: clamp(1.1rem, 4vw, 2rem);
+  border: 0;
+  border-radius: 1.35rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.guide::backdrop { background: rgb(30 25 66 / .67); }
+.guide-top, .guide-actions { display: flex; align-items: center; justify-content: space-between; }
+.guide-top { color: var(--muted); font-size: .94rem; }
+.guide h2 { font-size: clamp(1.8rem, 6vw, 2.35rem); letter-spacing: -.04em; margin: .65rem 0; }
+.guide p { line-height: 1.5; }
+.guide [hidden], #schedule [hidden] { display: none; }
+.guide-actions { margin-top: 1.3rem; }
+.guide-summary, .day-count { color: var(--indigo); font-weight: 680; font-size: .94rem; }
+.day-count { display: block; margin-top: .65rem; }
+.guide .day-options { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.guide .day-options input:checked + span { background: var(--indigo); color: var(--lime); }
+.zone-choice { display: grid; gap: .4rem; margin-block: 1rem; }
+.zone-choice select {
+  font: inherit; color: var(--ink); background: white; padding: .6rem;
+  width: 100%; min-width: 0; border-radius: .5rem; border: 1px solid #bdb4d5;
+}
+.guide .time-field, .reminder-fields .time-field, .late-study .time-field { justify-content: space-between; }
+.late-study .toggle { font-weight: 670; touch-action: manipulation; }
+.late-study .toggle input { flex: none; }
+.late-study small { margin-left: auto; font-weight: 500; color: var(--muted); }
+.late-study [data-late-hours] { margin-left: .5rem; border-left: 2px solid var(--line); padding-left: 1.1rem; }
+.late-study .schedule-help { margin-bottom: 0; text-wrap: pretty; }
+.schedule-help { color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: .35rem; }
+.reminder-fields { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.reminder-fields .toggle { font-weight: 670; }
+.reminder-fields .toggle input { flex: none; }
+.reminder-fields .time-field { margin-bottom: .6rem; }
+@media (max-width: 400px) {
+  .guide, #schedule { padding: .95rem; }
+  .day-options label > span:not(.sr-only) { font-size: .78rem; }
+}
+.guide-actions .primary { margin-left: auto; min-width: 7rem; }
+.assignment, .review-homework { margin-top: 1rem; border-top: 1px solid var(--line); padding-block: 1rem .25rem; }
+.assignment label:first-child { font-weight: 720; font-size: 1.12rem; }
+.assignment textarea {
+  display:block; font: 500 1rem/1.6 "Bricolage Grotesque Variable", "Noto Sans Arabic", sans-serif;
+  resize:vertical; width:100%; min-height:5rem; border-radius:.75rem; border:1px solid #9690b7;
+  background:white; color:var(--ink); margin:.6rem 0 .3rem; padding:.75rem;
+}
+.assignment textarea:disabled { opacity:.5; }
+.assignment .button { margin-top: .5rem; }
+.review-homework p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.homework-card .lesson-meta, .homework-card .course-label { color:var(--indigo); border-color:var(--line); }
+.homework-card h1 { margin-top:.8rem; }
+.homework-card .confirmation { color:var(--muted); font-weight:550; }
+.homework-note { padding: .6rem 1.15rem 1.1rem; margin-top:1.4rem; border-radius:.8rem; background:var(--lavender); }
+.homework-note p { white-space:pre-wrap; overflow-wrap:anywhere; margin:.35rem 0 0; font-size:1.14rem; }
+.homework-source, .homework-history, .homework-notice { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; overflow-wrap:anywhere; }
+.homework-source, .homework-notice { justify-content:space-between; }
+.homework-source strong { font-weight:740; color:var(--indigo); }
+.homework-link { border:none; background:none; color:var(--indigo); font-size:.94rem; font-weight:710; text-decoration:underline; text-underline-offset:.2em; padding:.55rem 0; min-height:2.75rem; }
+.homework-link:hover { color:var(--focus); }
+.homework-history, .last-homework p { font-size:.95rem; color:var(--muted); }
+.homework-notice { margin-bottom:1rem; background:var(--lime); border-radius:.7rem; padding:.65rem 1.25rem; font-weight:700; }
+.homework-editor .guide-top { gap:1rem; overflow-wrap:anywhere; }
+.homework-editor .assignment { padding-bottom:0; }
+.homework-editor .assignment .button { width:100%; }
+.last-homework { background:var(--paper); border:1px solid var(--line); border-radius:1.1rem; padding:1.1rem 1.25rem .6rem; }
+.last-homework h2 { font-size:1.03rem; color:var(--indigo); }
+.last-homework p { margin:.45rem 0 .2rem; overflow-wrap:anywhere; }
+.review-homework { border:0; margin:.75rem 0 0; padding:0; }
+.review-homework input { flex:none; }
+@media (max-width: 480px) {
+  .homework-card { padding:1.25rem; }
+  .review-homework .button { width:100%; }
+}
+#assessment fieldset { border:0; border-top:1px solid var(--line); padding:.25rem 0 1rem; margin:.75rem 0; }
+#assessment legend { font-weight:720; padding-right:.6rem; }
+#assessment label { display:inline-flex; align-items:center; min-height:2.75rem; gap:.3rem; margin-right:1rem; cursor:pointer; }
+#assessment input { accent-color:var(--indigo); width:1rem; height:1rem; }
+#admin p { overflow-wrap:anywhere; }
